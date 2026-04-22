@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Paws for Peace Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<main class="pt-20" style="min-height:100vh;background:var(--stone-50)">
+  <!-- HERO -->
+  <section class="page-hero page-hero-short">
+    <div class="page-hero-bg">
+      <img src="https://readdy.ai/api/search-image?query=Peaceful%20open%20hands%20reaching%20out%20to%20help%20an%20animal%2C%20soft%20warm%20light%2C%20symbolic%20of%20compassion%20connection%20and%20community%2C%20close%20up%20photography%2C%20shallow%20depth%20of%20field%2C%20golden%20hour%20warm%20tones&width=1440&height=208&seq=contact-hero01&orientation=landscape" alt="Contact">
+      <div class="page-hero-overlay-dark"></div>
+    </div>
+    <div class="page-hero-content">
+      <span class="section-label">We'd Love to Hear From You</span>
+      <h1 class="playfair fw-bold text-white" style="font-size:2rem">Contact Us</h1>
+    </div>
+  </section>
+
+  <section style="max-width:80rem;margin:0 auto;padding:3.5rem 1rem">
+    <div class="contact-grid">
+      <!-- FORM -->
+      <div>
+        <!-- SUCCESS -->
+        <div id="contact-success" style="display:none" class="form-card text-center" style="padding:2.5rem">
+          <div style="width:4rem;height:4rem;display:flex;align-items:center;justify-content:center;background:var(--green-50);border-radius:9999px;margin:0 auto 1.25rem">
+            <i class="ri-checkbox-circle-fill" style="color:var(--green-500);font-size:2rem"></i>
+          </div>
+          <h3 class="playfair fw-bold text-stone-800 mb-2" style="font-size:1.25rem">Message Sent!</h3>
+          <p class="text-stone-500 mb-5" style="font-size:.875rem">Thank you for reaching out. Our team will respond within 1 business day.</p>
+          <button onclick="resetContact()" style="display:inline-flex;align-items:center;gap:.5rem;background:var(--stone-800);color:#fff;font-weight:600;padding:.75rem 1.5rem;border-radius:9999px;font-size:.875rem;cursor:pointer;border:none">Send Another Message</button>
+        </div>
+
+        <!-- FORM -->
+        <form id="contact-form" class="form-card" onsubmit="submitContact(event)">
+          <h2 class="playfair fw-bold text-stone-800 mb-6" style="font-size:1.25rem">Send Us a Message</h2>
+          <div class="form-grid-2 mb-5">
+            <div>
+              <label class="form-label">Your Name *</label>
+              <input type="text" name="name" required class="form-input">
+            </div>
+            <div>
+              <label class="form-label">Email Address *</label>
+              <input type="email" name="email" required class="form-input">
+            </div>
+          </div>
+          <div style="margin-bottom:1.25rem">
+            <label class="form-label">Subject *</label>
+            <select name="subject" required class="form-input" style="background:#fff">
+              <option value="">Select a subject</option>
+              <option>General Inquiry</option>
+              <option>Donation Question</option>
+              <option>Volunteering</option>
+              <option>Event Organization</option>
+              <option>Corporate Partnership</option>
+              <option>Media & Press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div style="margin-bottom:1.75rem">
+            <label class="form-label">Message *</label>
+            <textarea name="message" rows="5" required maxlength="500" id="contact-msg"
+              oninput="updateCharCount(this,'contact-chars')"
+              placeholder="Tell us how we can help..."
+              class="form-input" style="resize:none"></textarea>
+            <div id="contact-chars" style="font-size:.75rem;text-align:right;margin-top:.25rem;color:var(--stone-400)">0/500</div>
+          </div>
+          <p id="contact-error" style="color:var(--red-500);font-size:.875rem;margin-bottom:1rem;display:none">Something went wrong. Please try again.</p>
+          <button type="submit" id="contact-submit" class="btn-full-amber">
+            <i class="ri-send-plane-line"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div>
+        <div class="sidebar-card">
+          <h3 class="playfair fw-bold text-stone-800 mb-5" style="font-size:1rem">Get in Touch</h3>
+          <div style="display:flex;flex-direction:column;gap:1.25rem">
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="ri-mail-line"></i></div>
+              <div>
+                <div class="text-stone-500 text-xs fw-semibold">Email Us</div>
+                <div class="fw-semibold text-stone-800" style="font-size:.875rem">info@pawsforpeace.org</div>
+                <div class="text-stone-400" style="font-size:.75rem">We reply within 1 business day</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="ri-phone-line"></i></div>
+              <div>
+                <div class="text-stone-500 text-xs fw-semibold">Call Us</div>
+                <div class="fw-semibold text-stone-800" style="font-size:.875rem">+1 (800) PAWS-4-PEACE</div>
+                <div class="text-stone-400" style="font-size:.75rem">Mon–Fri, 9am–5pm EST</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="ri-map-pin-line"></i></div>
+              <div>
+                <div class="text-stone-500 text-xs fw-semibold">Headquarters</div>
+                <div class="fw-semibold text-stone-800" style="font-size:.875rem">United States</div>
+                <div class="text-stone-400" style="font-size:.75rem">Walking across America</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-dark">
+          <h4 class="playfair fw-bold text-white mb-3" style="font-size:1rem">Follow Our Journey</h4>
+          <p class="text-stone-400 mb-4" style="font-size:.75rem;line-height:1.625">Stay updated on rescue stories, peace walks, and how to get involved.</p>
+          <div class="social-grid">
+            <a href="#" class="social-link"><i class="ri-facebook-circle-fill" style="font-size:1rem"></i>Facebook</a>
+            <a href="#" class="social-link"><i class="ri-instagram-line" style="font-size:1rem"></i>Instagram</a>
+            <a href="#" class="social-link"><i class="ri-twitter-x-line" style="font-size:1rem"></i>Twitter / X</a>
+            <a href="#" class="social-link"><i class="ri-youtube-line" style="font-size:1rem"></i>YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div style="margin-top:4rem">
+      <div class="text-center mb-10">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div style="max-width:48rem;margin:0 auto">
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">How can I volunteer?</span>
+            <div class="faq-icon"><i class="ri-add-line"></i></div>
+          </button>
+          <div class="faq-answer">Head to our Volunteer page and fill out the application form. We welcome people of all backgrounds and skill levels. We'll respond within 48 hours.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Is my donation tax-deductible?</span>
+            <div class="faq-icon"><i class="ri-add-line"></i></div>
+          </button>
+          <div class="faq-answer">Yes! Paws for Peace Foundation is a registered 501(c)(3) non-profit organization. All donations are fully tax-deductible and you'll receive an automatic receipt.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">How are donations used?</span>
+            <div class="faq-icon"><i class="ri-add-line"></i></div>
+          </button>
+          <div class="faq-answer">85% goes directly to animal rescue, care, and sanctuary programs. 10% covers operations, and 5% funds awareness campaigns.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Can I organize an event in my city?</span>
+            <div class="faq-icon"><i class="ri-add-line"></i></div>
+          </button>
+          <div class="faq-answer">Absolutely! We'd love to support local peace walks and fundraisers. Contact us through this form and our events team will be in touch.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">How can my company partner with you?</span>
+            <div class="faq-icon"><i class="ri-add-line"></i></div>
+          </button>
+          <div class="faq-answer">We offer corporate sponsorship packages, matched giving programs, and team volunteer days. Reach out and our partnerships team will customize a proposal.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+<script>
+injectLayout('contact');
+
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const icon = btn.querySelector('.faq-icon i');
+  const isOpen = answer.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-icon i').forEach(i => i.className = 'ri-add-line');
+  if (!isOpen) {
+    answer.classList.add('open');
+    icon.className = 'ri-subtract-line';
+  }
+}
+
+function updateCharCount(el, id) {
+  const c = el.value.length;
+  const el2 = document.getElementById(id);
+  el2.textContent = `${c}/500`;
+  el2.style.color = c > 450 ? 'var(--amber-600)' : 'var(--stone-400)';
+}
+
+function resetContact() {
+  document.getElementById('contact-success').style.display = 'none';
+  document.getElementById('contact-form').style.display = 'block';
+}
+
+async function submitContact(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('contact-submit');
+  btn.innerHTML = '<i class="ri-loader-4-line animate-spin"></i> Sending...';
+  btn.disabled = true;
+
+  const data = new FormData(form);
+  const body = new URLSearchParams({
+    name: data.get('name'),
+    email: data.get('email'),
+    subject: data.get('subject'),
+    message: data.get('message')
+  });
+
+  try {
+    const res = await fetch('https://readdy.ai/api/form/d7jrd42ue8m12f68ges0', {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    });
+    if (res.ok) {
+      form.style.display = 'none';
+      document.getElementById('contact-success').style.display = 'block';
+    } else {
+      document.getElementById('contact-error').style.display = 'block';
+      btn.innerHTML = '<i class="ri-send-plane-line"></i> Send Message';
+      btn.disabled = false;
+    }
+  } catch {
+    document.getElementById('contact-error').style.display = 'block';
+    btn.innerHTML = '<i class="ri-send-plane-line"></i> Send Message';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate | Paws for Peace Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<main class="pt-20" style="min-height:100vh;background:var(--stone-50)">
+  <!-- HERO -->
+  <section class="page-hero page-hero-short">
+    <div class="page-hero-bg">
+      <img src="https://readdy.ai/api/search-image?query=Rescued%20animals%20being%20cared%20for%20at%20a%20wildlife%20sanctuary%2C%20golden%20hour%20light%2C%20volunteers%20with%20dogs%20cats%20and%20small%20animals%2C%20warm%20heartfelt%20atmosphere%2C%20documentary%20photography&width=1440&height=208&seq=donate-page-hero01&orientation=landscape" alt="Sanctuary">
+      <div class="page-hero-overlay-dark"></div>
+    </div>
+    <div class="page-hero-content">
+      <span class="section-label">Make a Difference</span>
+      <h1 class="playfair fw-bold text-white" style="font-size:2rem">Donate to Paws for Peace</h1>
+    </div>
+  </section>
+
+  <!-- SUCCESS VIEW (hidden by default) -->
+  <div id="success-view" style="display:none;min-height:70vh;display:none;align-items:center;justify-content:center;padding:3rem 1rem">
+    <div class="success-card">
+      <div class="success-icon"><i class="ri-checkbox-circle-fill"></i></div>
+      <h2 class="playfair fw-bold text-stone-800 mb-3" style="font-size:1.5rem" id="success-name">Thank You!</h2>
+      <p class="text-stone-500 mb-2" style="font-size:.875rem" id="success-amount"></p>
+      <p class="text-stone-500 mb-8" style="font-size:.875rem" id="success-email"></p>
+      <div id="success-impact" class="impact-badge mb-8" style="text-align:left;display:none">
+        <p class="text-amber fw-semibold mb-1" style="font-size:.875rem">Your impact</p>
+        <p id="success-impact-text" style="color:var(--amber-700);font-size:.875rem"></p>
+      </div>
+      <a href="index.html" class="btn btn-stone"><i class="ri-home-line"></i> Back to Home</a>
+    </div>
+  </div>
+
+  <!-- MAIN FORM VIEW -->
+  <div id="donate-main" style="padding:3.5rem 0">
+    <div class="container" style="padding:0 1rem">
+      <div class="donate-grid">
+        <!-- LEFT FORM -->
+        <div>
+          <!-- Steps -->
+          <div class="donate-steps">
+            <div class="step-badge active" id="step1-badge">1</div>
+            <span class="step-label active" id="step1-label">Choose Amount</span>
+            <div class="step-line pending" id="step-line"></div>
+            <div class="step-badge inactive" id="step2-badge">2</div>
+            <span class="step-label inactive" id="step2-label">Your Details</span>
+          </div>
+
+          <!-- STEP 1 -->
+          <div id="step1-form" class="form-card">
+            <div class="mb-7">
+              <label class="form-label mb-3">Donation Frequency</label>
+              <div class="freq-toggle">
+                <button class="freq-btn active" onclick="setFreq('one-time',this)">One-Time</button>
+                <button class="freq-btn" onclick="setFreq('monthly',this)">Monthly</button>
+              </div>
+              <p id="monthly-hint" style="display:none;color:var(--amber-700);font-size:.75rem;margin-top:.5rem;font-weight:500">Monthly giving = 12x the impact. Cancel anytime.</p>
+            </div>
+            <div class="mb-5">
+              <label class="form-label mb-3">Select Amount</label>
+              <div class="amounts-grid">
+                <button class="amount-btn" onclick="selectAmount(25,this)">$25</button>
+                <button class="amount-btn active" onclick="selectAmount(50,this)">$50</button>
+                <button class="amount-btn" onclick="selectAmount(100,this)">$100</button>
+                <button class="amount-btn" onclick="selectAmount(250,this)">$250</button>
+              </div>
+            </div>
+            <div class="mb-7">
+              <label class="form-label mb-2">Custom Amount (USD)</label>
+              <div class="custom-amount-wrap">
+                <span class="custom-amount-symbol">$</span>
+                <input type="number" id="custom-amount" min="1" placeholder="Enter amount" class="form-input custom-amount-input" oninput="onCustomAmount(this)">
+              </div>
+            </div>
+            <div id="impact-preview" class="impact-badge mb-7">
+              <p id="impact-text"><strong>$50</strong> — Covers basic veterinary check-up and vaccinations</p>
+            </div>
+            <button class="btn-full-amber" onclick="goStep2()">Continue <i class="ri-arrow-right-line"></i></button>
+          </div>
+
+          <!-- STEP 2 -->
+          <div id="step2-form" class="form-card" style="display:none">
+            <button onclick="goStep1()" style="display:flex;align-items:center;gap:.25rem;color:var(--stone-500);font-size:.875rem;margin-bottom:1.5rem;cursor:pointer;background:none;border:none">
+              <i class="ri-arrow-left-line"></i> Back
+            </button>
+            <div class="impact-badge mb-7" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+              <div>
+                <span style="color:var(--stone-500);font-size:.75rem">Donating</span>
+                <div id="step2-amount-display" style="color:var(--amber-800);font-weight:700;font-size:1.125rem">$50 one-time</div>
+              </div>
+              <button onclick="goStep1()" style="color:var(--amber-700);font-size:.75rem;text-decoration:underline;cursor:pointer;background:none;border:none">Change</button>
+            </div>
+            <div class="form-grid-2 mb-5">
+              <div>
+                <label class="form-label">First Name</label>
+                <input type="text" id="d-fname" required class="form-input" placeholder="">
+              </div>
+              <div>
+                <label class="form-label">Last Name</label>
+                <input type="text" id="d-lname" required class="form-input">
+              </div>
+              <div>
+                <label class="form-label">Email Address</label>
+                <input type="email" id="d-email" required class="form-input">
+              </div>
+              <div>
+                <label class="form-label">Phone (optional)</label>
+                <input type="tel" id="d-phone" class="form-input">
+              </div>
+            </div>
+            <div style="margin-bottom:1.25rem">
+              <label class="form-label">Address</label>
+              <input type="text" id="d-address" class="form-input" placeholder="Street address">
+            </div>
+            <div class="form-grid-2 mb-7">
+              <div>
+                <label class="form-label">City</label>
+                <input type="text" id="d-city" class="form-input">
+              </div>
+              <div>
+                <label class="form-label">Country</label>
+                <input type="text" id="d-country" class="form-input" value="United States">
+              </div>
+            </div>
+            <div style="background:var(--stone-50);border-radius:.75rem;padding:1rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:.75rem">
+              <i class="ri-lock-line" style="color:var(--stone-500);font-size:1.125rem;margin-top:.125rem"></i>
+              <div>
+                <p style="color:var(--stone-700);font-size:.75rem;font-weight:600;margin-bottom:.25rem">Secure Payment</p>
+                <p style="color:var(--stone-500);font-size:.75rem;line-height:1.625">Your payment is processed securely. A tax-deductible receipt will be emailed to you automatically after completion.</p>
+              </div>
+            </div>
+            <button class="btn-full-amber" onclick="completeDonation()" id="complete-btn">
+              <i class="ri-secure-payment-line"></i><span id="complete-btn-text">Complete Donation — $50</span>
+            </button>
+            <p style="text-align:center;color:var(--stone-400);font-size:.75rem;margin-top:.75rem">Paws for Peace Foundation is a registered 501(c)(3) non-profit. All donations are tax-deductible.</p>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div>
+          <div class="sidebar-card">
+            <h3 class="playfair fw-bold text-stone-800 mb-4" style="font-size:1.125rem">Your Impact</h3>
+            <ul class="impact-list">
+              <li><span class="impact-amount">$25</span><span class="text-stone-600" style="font-size:.75rem">Feeds and shelters a rescued animal for one week</span></li>
+              <li><span class="impact-amount">$50</span><span class="text-stone-600" style="font-size:.75rem">Covers basic veterinary check-up and vaccinations</span></li>
+              <li><span class="impact-amount">$100</span><span class="text-stone-600" style="font-size:.75rem">Sponsors a full rescue operation for one animal</span></li>
+              <li><span class="impact-amount">$250</span><span class="text-stone-600" style="font-size:.75rem">Funds a month of medical care at a sanctuary partner</span></li>
+            </ul>
+          </div>
+          <div class="sidebar-dark">
+            <i class="ri-shield-check-fill text-amber-400" style="font-size:1.5rem;display:block;margin-bottom:.75rem"></i>
+            <h4 class="playfair fw-bold text-white mb-2" style="font-size:1rem">100% Transparent</h4>
+            <p class="text-stone-300" style="font-size:.75rem;line-height:1.625">85% of every dollar goes directly to animals. Our financials are publicly audited and published annually.</p>
+          </div>
+          <div class="sidebar-card">
+            <h4 class="fw-bold text-stone-800 mb-3" style="font-size:.875rem">Other Ways to Give</h4>
+            <ul class="other-ways">
+              <li><i class="ri-checkbox-circle-fill"></i>Legacy Giving</li>
+              <li><i class="ri-checkbox-circle-fill"></i>Corporate Sponsorship</li>
+              <li><i class="ri-checkbox-circle-fill"></i>In-Kind Donations</li>
+              <li><i class="ri-checkbox-circle-fill"></i>Fundraise for Us</li>
+            </ul>
+            <a href="contact.html" class="flex items-center gap-1 text-amber" style="font-size:.75rem;font-weight:600;margin-top:1rem">
+              Contact us to learn more <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+<script>
+injectLayout('donate');
+
+const IMPACT_DATA = {
+  25: 'Feeds and shelters a rescued animal for one week',
+  50: 'Covers basic veterinary check-up and vaccinations',
+  100: 'Sponsors a full rescue operation for one animal',
+  250: 'Funds a month of medical care at a sanctuary partner'
+};
+
+let selectedAmt = 50;
+let freq = 'one-time';
+
+function setFreq(f, btn) {
+  freq = f;
+  document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('monthly-hint').style.display = f === 'monthly' ? 'block' : 'none';
+  updateImpact();
+}
+function selectAmount(amt, btn) {
+  selectedAmt = amt;
+  document.getElementById('custom-amount').value = '';
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateImpact();
+}
+function onCustomAmount(input) {
+  const val = parseInt(input.value);
+  if (val > 0) {
+    selectedAmt = val;
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  }
+  updateImpact();
+}
+function updateImpact() {
+  const impact = IMPACT_DATA[selectedAmt];
+  const freqText = freq === 'monthly' ? ' per month' : '';
+  if (impact) {
+    document.getElementById('impact-preview').style.display = 'block';
+    document.getElementById('impact-text').innerHTML = `<strong>$${selectedAmt}</strong>${freqText} — ${impact}`;
+  } else {
+    document.getElementById('impact-preview').style.display = 'none';
+  }
+}
+function goStep2() {
+  if (!selectedAmt || selectedAmt < 1) return;
+  document.getElementById('step1-form').style.display = 'none';
+  document.getElementById('step2-form').style.display = 'block';
+  document.getElementById('step2-amount-display').textContent = `$${selectedAmt} ${freq === 'monthly' ? '/ month' : 'one-time'}`;
+  document.getElementById('complete-btn-text').textContent = `Complete Donation — $${selectedAmt}`;
+  document.getElementById('step2-badge').className = 'step-badge active';
+  document.getElementById('step2-label').className = 'step-label active';
+  document.getElementById('step-line').className = 'step-line done';
+}
+function goStep1() {
+  document.getElementById('step2-form').style.display = 'none';
+  document.getElementById('step1-form').style.display = 'block';
+  document.getElementById('step2-badge').className = 'step-badge inactive';
+  document.getElementById('step2-label').className = 'step-label inactive';
+  document.getElementById('step-line').className = 'step-line pending';
+}
+function completeDonation() {
+  const fname = document.getElementById('d-fname').value;
+  const email = document.getElementById('d-email').value;
+  const lname = document.getElementById('d-lname').value;
+  if (!fname || !email || !lname) { alert('Please fill in required fields.'); return; }
+  // Show success
+  document.getElementById('donate-main').style.display = 'none';
+  const sv = document.getElementById('success-view');
+  sv.style.display = 'flex';
+  document.getElementById('success-name').textContent = `Thank You, ${fname}!`;
+  document.getElementById('success-amount').innerHTML = `Your ${freq === 'monthly' ? 'monthly ' : ''}donation of <strong>$${selectedAmt}</strong> is being processed.`;
+  document.getElementById('success-email').innerHTML = `A confirmation and tax receipt will be sent to <strong>${email}</strong> shortly.`;
+  const impact = IMPACT_DATA[selectedAmt];
+  if (impact) {
+    document.getElementById('success-impact').style.display = 'block';
+    document.getElementById('success-impact-text').textContent = impact;
+  }
+}
+</script>
+</body>
+</html>

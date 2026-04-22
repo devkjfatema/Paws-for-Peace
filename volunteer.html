@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer | Paws for Peace Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<main class="pt-20" style="min-height:100vh;background:var(--stone-50)">
+  <!-- HERO -->
+  <section class="page-hero" style="height:18rem;display:flex;align-items:center">
+    <div class="page-hero-bg">
+      <img src="https://readdy.ai/api/search-image?query=Diverse%20group%20of%20volunteers%20smiling%20together%20outdoors%20at%20an%20animal%20welfare%20event%2C%20warm%20sunny%20day%2C%20casual%20attire%2C%20genuine%20joy%20and%20teamwork%2C%20wide%20angle%20documentary%20photography%2C%20vibrant%20community%20atmosphere&width=1440&height=288&seq=volunteer-hero01&orientation=landscape" alt="Volunteers">
+      <div class="page-hero-overlay-dark"></div>
+    </div>
+    <div class="page-hero-content text-center">
+      <span class="section-label">Get Involved</span>
+      <h1 class="playfair fw-bold text-white" style="font-size:2rem">Volunteer With Us</h1>
+      <p class="text-white mt-3" style="font-size:.875rem;opacity:.75;max-width:28rem;margin-left:auto;margin-right:auto">Be part of the movement. Your time and skills can change lives.</p>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section style="padding:4rem 0;background:#fff">
+    <div class="container-6xl" style="padding:0 1rem">
+      <div class="text-center mb-12">
+        <span class="section-label">Why Volunteer?</span>
+        <h2 class="section-title">More Than Just Giving Time</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem">
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="ri-heart-3-fill"></i></div>
+          <h3 class="playfair fw-bold text-stone-800 mb-2" style="font-size:1rem">Make Real Impact</h3>
+          <p class="value-desc">Every hour you give translates directly into rescued animals, healed lives, and communities changed.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="ri-team-line"></i></div>
+          <h3 class="playfair fw-bold text-stone-800 mb-2" style="font-size:1rem">Join a Community</h3>
+          <p class="value-desc">Connect with a warm, global network of compassionate people who share your values and vision.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="ri-plant-line"></i></div>
+          <h3 class="playfair fw-bold text-stone-800 mb-2" style="font-size:1rem">Grow & Learn</h3>
+          <p class="value-desc">Gain hands-on experience in animal welfare, event management, and nonprofit operations.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="ri-award-line"></i></div>
+          <h3 class="playfair fw-bold text-stone-800 mb-2" style="font-size:1rem">Be Recognized</h3>
+          <p class="value-desc">Volunteer hours are certified, and exceptional contributors are featured in our annual report.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION FORM -->
+  <section style="padding:4rem 0 5rem">
+    <div class="container-3xl" style="padding:0 1rem">
+      <div class="text-center mb-10">
+        <h2 class="section-title mb-2">Apply to Volunteer</h2>
+        <p class="text-stone-500" style="font-size:.875rem">We'll reach out within 48 hours to discuss opportunities with you.</p>
+      </div>
+
+      <!-- SUCCESS -->
+      <div id="vol-success" style="display:none" class="form-card text-center" style="padding:2.5rem">
+        <div style="width:4rem;height:4rem;display:flex;align-items:center;justify-content:center;background:var(--green-50);border-radius:9999px;margin:0 auto 1.25rem">
+          <i class="ri-checkbox-circle-fill" style="color:var(--green-500);font-size:2rem"></i>
+        </div>
+        <h3 class="playfair fw-bold text-stone-800 mb-2" style="font-size:1.25rem">Application Received!</h3>
+        <p class="text-stone-500" style="font-size:.875rem">Thank you for your interest in volunteering. We'll be in touch within 48 hours. Together, we walk for peace.</p>
+      </div>
+
+      <!-- FORM -->
+      <form id="vol-form" class="form-card" onsubmit="submitVol(event)">
+        <h3 style="color:var(--stone-700);font-weight:600;font-size:.75rem;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.05em">Personal Information</h3>
+        <div class="form-grid-2 mb-5">
+          <div>
+            <label class="form-label">First Name *</label>
+            <input type="text" name="firstName" required class="form-input">
+          </div>
+          <div>
+            <label class="form-label">Last Name *</label>
+            <input type="text" name="lastName" required class="form-input">
+          </div>
+          <div>
+            <label class="form-label">Email Address *</label>
+            <input type="email" name="email" required class="form-input">
+          </div>
+          <div>
+            <label class="form-label">Phone Number</label>
+            <input type="tel" name="phone" class="form-input">
+          </div>
+          <div>
+            <label class="form-label">Your Location (City, Country)</label>
+            <input type="text" name="location" class="form-input" placeholder="e.g. Los Angeles, USA">
+          </div>
+          <div>
+            <label class="form-label">Availability *</label>
+            <select name="availability" required class="form-input" style="background:#fff">
+              <option value="">Select availability</option>
+              <option>Weekends only</option>
+              <option>Weekdays only</option>
+              <option>Both weekdays and weekends</option>
+              <option>Flexible / Remote</option>
+              <option>Events only</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.5rem">
+          <label class="form-label mb-3" style="text-transform:uppercase;letter-spacing:.05em">Areas of Interest</label>
+          <div class="interest-tags" id="interest-tags">
+            <button type="button" class="interest-btn" onclick="toggleInterest(this)">Event Support</button>
+            <button type="button" class="interest-btn" onclick="toggleInterest(this)">Animal Care</button>
+            <button type="button" class="interest-btn" onclick="toggleInterest(this)">Fundraising</button>
+            <button type="button" class="interest-btn" onclick="toggleInterest(this)">Social Media</button>
+            <button type="button" class="interest-btn" onclick="toggleInterest(this)">Photography</button>
+            <button type="button" class="interest-btn" onclick="toggleInterest(this)">Transportation</button>
+            <button type="button" class="interest-btn" onclick="toggleInterest(this)">Translation</button>
+            <button type="button" class="interest-btn" onclick="toggleInterest(this)">Administrative</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.75rem">
+          <label class="form-label">Tell Us About Yourself</label>
+          <textarea name="about" rows="4" maxlength="500" id="vol-about" oninput="updateCharCount(this,'vol-chars')"
+            placeholder="Share your motivation, relevant experience, or why you want to volunteer with us..."
+            class="form-input" style="resize:none"></textarea>
+          <div id="vol-chars" style="font-size:.75rem;text-align:right;margin-top:.25rem;color:var(--stone-400)">0/500</div>
+        </div>
+
+        <p id="vol-error" style="color:var(--red-500);font-size:.875rem;margin-bottom:1rem;display:none">Something went wrong. Please try again.</p>
+        <button type="submit" id="vol-submit" class="btn-full-amber">
+          <i class="ri-send-plane-line"></i> Submit Application
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+<script>
+injectLayout('volunteer');
+
+function toggleInterest(btn) {
+  btn.classList.toggle('active');
+}
+function updateCharCount(el, countId) {
+  const count = el.value.length;
+  const el2 = document.getElementById(countId);
+  el2.textContent = `${count}/500`;
+  el2.style.color = count > 450 ? 'var(--amber-600)' : 'var(--stone-400)';
+}
+
+async function submitVol(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('vol-submit');
+  btn.innerHTML = '<i class="ri-loader-4-line animate-spin"></i> Submitting...';
+  btn.disabled = true;
+
+  const interests = [...document.querySelectorAll('.interest-btn.active')].map(b => b.textContent).join(', ');
+  const data = new FormData(form);
+  const body = new URLSearchParams({
+    firstName: data.get('firstName'),
+    lastName: data.get('lastName'),
+    email: data.get('email'),
+    phone: data.get('phone') || '',
+    location: data.get('location') || '',
+    availability: data.get('availability'),
+    interests,
+    about: data.get('about') || ''
+  });
+
+  try {
+    const res = await fetch('https://readdy.ai/api/form/d7jrd42ue8m12f68gerg', {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    });
+    if (res.ok) {
+      document.getElementById('vol-form').style.display = 'none';
+      document.getElementById('vol-success').style.display = 'block';
+    } else {
+      document.getElementById('vol-error').style.display = 'block';
+      btn.innerHTML = '<i class="ri-send-plane-line"></i> Submit Application';
+      btn.disabled = false;
+    }
+  } catch {
+    document.getElementById('vol-error').style.display = 'block';
+    btn.innerHTML = '<i class="ri-send-plane-line"></i> Submit Application';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
